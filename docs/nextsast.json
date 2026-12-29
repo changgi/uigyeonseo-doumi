@@ -1,0 +1,42 @@
+{
+  "project": "uigyeonseo-doumi",
+  "scannedAt": "2026-12-29",
+  "tool": {
+    "name": "NextSAST",
+    "version": "7.1.0",
+    "standards": [
+      "KISA-47",
+      "OWASP-2025",
+      "CWE-TOP25-2025",
+      "ISMS-P-2.9.4",
+      "SARIF-2.1.0"
+    ],
+    "engine": "L1+L2+L3 Agentic 8-Agent Hybrid Engine"
+  },
+  "nextsast_version": "7.1.0",
+  "scope": "저장소의 코드·데이터·CI·문서(.git·.verify·생성된 감사 JSON 증빙 제외)",
+  "statistics": {
+    "total": 0,
+    "by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "kisa_hit": [],
+    "kisa_hit_count": 0,
+    "owasp_hit": [],
+    "owasp_ai_hit": [],
+    "cwe_hit": [],
+    "l1_count": 0,
+    "l2_count": 0,
+    "l3_agent_count": 0,
+    "by_language": {},
+    "by_agent": {},
+    "risk_score": 100,
+    "risk_label": "안전"
+  },
+  "findings_total": 0,
+  "result": "C0 · H0 · M0 · L0",
+  "note": "QuickJS 샌드박스 ctx.eval(저장소 자체 엔진 JS)과 Playwright m.evaluate DOM 측정은 오탐 근거 주석, assert 제거, CI quickjs==1.19.4 핀 고정(SBOM-NO-LOCKFILE). 12-29 최종 검수 스캔."
+}
