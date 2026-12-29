@@ -95,7 +95,7 @@ def main():
         sw = m.evaluate('document.documentElement.scrollWidth'); iw = m.evaluate('window.innerWidth')
         note('390px 가로 넘침 0px', sw <= iw, {'scrollWidth': sw, 'innerWidth': iw})
         note('mobile console errors 0', len(merrs) == 0, merrs[:3])
-        small = m.evaluate("""Array.from(document.querySelectorAll('button, a, select, input, textarea')).filter(function(e){var r=e.getBoundingClientRect(); return r.width>0 && (r.height<44 || r.width<44);}).slice(0,5).map(function(e){return (e.textContent||e.id).trim().slice(0,20)+':'+Math.round(e.getBoundingClientRect().height);})""")
+        small = m.evaluate("""Array.from(document.querySelectorAll('button, a, select, input, textarea')).filter(function(e){var r=e.getBoundingClientRect(); return r.width>0 && (r.height<44 || r.width<44);}).slice(0,5).map(function(e){return (e.textContent||e.id).trim().slice(0,20)+':'+Math.round(e.getBoundingClientRect().height);})""")  # nextsast:ignore ULTRA-XPATH-001 — Playwright DOM 터치 타깃 크기 측정(사용자 입력·XPath 아님)
         note('터치 타깃 ≥44px (mobile)', len(small) == 0, small)
         m.screenshot(path=str(SHOTS / '05-mobile-390-top.png'))
         m.screenshot(path=str(SHOTS / '06-mobile-390-full.png'), full_page=True)

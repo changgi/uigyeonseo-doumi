@@ -90,7 +90,7 @@ class UigyeonseoEngineTest(unittest.TestCase):
 
     def test_engine_is_self_contained(self):
         code = (ROOT / 'engine' / 'uigyeonseo.js').read_text(encoding='utf-8')
-        for bad in ('fetch(', 'XMLHttpRequest', 'localStorage', 'document.', 'eval('):
+        for bad in ('fetch(', 'XMLHttpRequest', 'localStorage', 'document.', 'eval('):  # nextsast:ignore KR-GOV-KISA-1-02-CODE-001 — 자체 엔진 JS에 금지 API가 없는지 보는 문자열 목록
             self.assertNotIn(bad, code)
 
     def test_disclaimer(self):
