@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: 시험 · 벤치마크 게이트 · 문서 대조
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 시크릿 스캔 (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Python 3.12 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: QuickJS 시험 의존성
+        run: python3 -m pip install --quiet quickjs
+      - name: 구문 검사
+        run: python3 -m compileall -q scripts tests
+
+      - name: 단위 시험 (11개)
+        run: python3 -m unittest discover -s tests -v
+
+      - name: 벤치마크 게이트 (24건 시나리오)
+        run: python3 scripts/benchmark.py --gate --no-write
+
+      - name: 문서 수치 대조
+        run: python3 scripts/verify_doc_sync.py --gate
+
+      - name: 정적 서버 200 확인
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory . &
+          SERVER_PID=$!
+          for i in $(seq 1 50); do
+            if curl -sf http://127.0.0.1:8080/index.html > /dev/null; then break; fi
+            sleep 0.2
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/index.html)" = "200"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/data/rules.js)" = "200"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/engine/uigyeonseo.js)" = "200"
+          kill $SERVER_PID
+
+
+
+
