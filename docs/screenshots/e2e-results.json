@@ -1,0 +1,67 @@
+{
+ "base": "file:///workspace/repos/uigyeonseo-doumi/index.html",
+ "checks": [
+  {
+   "name": "desktop console errors 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "기본 사례 1 → 5문단",
+   "ok": true,
+   "detail": 5
+  },
+  {
+   "name": "사례 1 금지 표현 1개(말썽) 탐지 → 중립 치환 안내",
+   "ok": true,
+   "detail": "금지 표현 1개를 찾았습니다 — 초안에서는 중립 표현으로 바꿨습니다. /  / ‘말썽’ ×1 → 지도가 필요한 행동"
+  },
+  {
+   "name": "초안 사실 경위에 말썽 없음(치환됨)",
+   "ok": true,
+   "detail": "2\n사실 경위\n144자\n\n담임교사가 확인한 사실 경위는 다음과 같다. 쉬는 시간에 학생 A가 체육관 뒤에서 전자담배를 피우는 것을 생활지도 교사"
+  },
+  {
+   "name": "사례 3 → 금지 표현 2개(양아치·문제아)",
+   "ok": true,
+   "detail": "금지 표현 2개를 찾았습니다 — 초안에서는 중립 표현으로 바꿨습니다. /  / ‘문제아’ ×1 → 지도가 필요한 학생 / ‘양아치’ ×1 → 거친 말"
+  },
+  {
+   "name": "초안에 양아치·문제아 없음(치환)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "비우기 → 빈칸 문단 4개(규정 문단은 유형 규정으로 채워짐) · 금지 표현 없음",
+   "ok": true,
+   "detail": [
+    4,
+    1
+   ]
+  },
+  {
+   "name": "직접 입력(상습·말썽) → 탐지 + 치환",
+   "ok": true,
+   "detail": "금지 표현 2개를 찾았습니다 — 초안에서는 중립 표현으로 바꿨습니다. /  / ‘상습’ ×1 → 여러 차례 / ‘말썽’ ×1 → 지도가 필요한 행동"
+  },
+  {
+   "name": "390px 가로 넘침 0px",
+   "ok": true,
+   "detail": {
+    "scrollWidth": 390,
+    "innerWidth": 390
+   }
+  },
+  {
+   "name": "mobile console errors 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "터치 타깃 ≥44px (mobile)",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "ok": true
+}

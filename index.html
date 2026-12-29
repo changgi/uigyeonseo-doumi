@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선생님의 40분 의견서, 5분에 — 의견서 도우미</title>
+<meta name="description" content="고교 담임·생활지도 교사를 위한 5문단 의견서 초안 도우미. 사실·날짜·조항·조치를 넣으면 의견서가 되고 감정적·낙인 표현은 찾아 중립 표현으로 바꿉니다. 학생 개인정보 없이 가상 사례만, 외부 API 0.">
+<meta name="theme-color" content="#1d4ed8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="선생님의 40분 의견서, 5분에 — 의견서 도우미">
+<meta property="og:description" content="사실·날짜·조항·조치 → 5문단 의견서 초안 · 금지 표현 검사 · 가상 사례 3종 · A4 인쇄. 40.0분 → 4.2분, 문단 누락 0/120 (내부 시나리오 24건).">
+<meta property="og:url" content="https://changgi.github.io/uigyeonseo-doumi/">
+<meta property="og:image" content="https://changgi.github.io/uigyeonseo-doumi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="선생님의 40분 의견서, 5분에 — 의견서 도우미">
+<meta name="twitter:image" content="https://changgi.github.io/uigyeonseo-doumi/og.png">
+<link rel="canonical" href="https://changgi.github.io/uigyeonseo-doumi/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d4ed8'/%3E%3Cpath d='M16 14h32v6H16zm0 12h32v4H16zm0 10h26v4H16zm0 10h20v4H16z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app/styles.css">
+<script src="data/rules.js" defer></script>
+<script src="data/scenarios.js" defer></script>
+<script src="engine/uigyeonseo.js" defer></script>
+<script src="app/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#demo">데모로 바로 가기</a>
+
+<header class="site-header">
+  <p class="eyebrow">타산지석 6호 · 의견서 도우미</p>
+  <h1>선생님의 40분 의견서,<br>5분에</h1>
+  <p class="lede">사실·날짜·조항·조치를 넣으면 <strong>5문단 의견서 초안</strong>. 감정적·낙인 표현은 찾아서 <strong>중립 표현으로</strong> 바꿔 줍니다.</p>
+  <p class="links"><a href="#demo">데모 만져보기</a> · <a href="#bench">실측표</a> · <a href="#how">만든 과정</a> · <a href="#limits">한계</a></p>
+</header>
+
+<main>
+  <section class="persona" aria-labelledby="persona-title">
+    <h2 id="persona-title">이 선생님의 저녁</h2>
+    <p class="persona-tag">가상 페르소나</p>
+    <ul class="persona-lines">
+      <li><strong>정하윤 · 34세 · 고등학교 담임 3년 차.</strong></li>
+      <li>생활지도 사안이 생기면 저녁마다 의견서를 쓴다. 한 장에 40분을 씨름하고, “말썽·상습” 같은 표현을 지적받는다.</li>
+      <li>학생 이름·학번은 넣지 않는다. ‘학생 A’와 확인된 사실만으로 5문단을 만들고 싶다.</li>
+    </ul>
+  </section>
+
+  <section id="numbers" class="numbers" aria-labelledby="numbers-title">
+    <h2 id="numbers-title">전 → 후 (내부 시나리오 24건 실측)</h2>
+    <div class="num-grid">
+      <div class="num-card"><p class="num-label">의견서 한 장 쓰는 시간</p><p class="num-big">40.0분 → 4.2분</p><p class="num-sub">250초 (사례 입력·검토·출력 모델)</p></div>
+      <div class="num-card"><p class="num-label">5문단 누락</p><p class="num-big">48/120 → 0/120</p><p class="num-sub">앱 문단 120/120 · 정확 일치 0/24 → 24/24</p></div>
+      <div class="num-card"><p class="num-label">금지 표현 잔존</p><p class="num-big">60 → 0</p><p class="num-sub">탐지 30/30 (1.000) · 깨끗한 원문 오탐 0</p></div>
+      <div class="num-card"><p class="num-label">사전·사례</p><p class="num-big">27개 · 사례 3종</p><p class="num-sub">5문단 · 스키마 없는 정적 웹앱</p></div>
+    </div>
+    <p class="note">위 숫자는 이 저장소의 시나리오 24건으로 잰 내부 실측입니다. 실제 사용자 수나 현장 검증 수가 아닙니다.</p>
+  </section>
+
+  <section id="demo" class="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">직접 만져보기 — 의견서 초안</h2>
+    <p class="hint"><strong>법적·징계 판단을 대신하지 않습니다.</strong> 최종 검토·서명은 선생님이 합니다. 학생 실명·학번·연락처는 넣지 마세요 — 아래 사례는 모두 가상입니다.</p>
+
+    <div class="cases" role="group" aria-label="가상 사례 3종">
+      <button type="button" class="btn-case" data-case="0">사례 1 · 교내 흡연</button>
+      <button type="button" class="btn-case" data-case="1">사례 2 · 무단결석 3일</button>
+      <button type="button" class="btn-case" data-case="2">사례 3 · 친구에게 욕설</button>
+    </div>
+
+    <form class="form" id="form">
+      <div class="field">
+        <label for="type">사안 유형</label>
+        <select id="type"></select>
+      </div>
+      <div class="field">
+        <label for="date">날짜</label>
+        <input id="date" type="date">
+      </div>
+      <div class="field">
+        <label for="time">시간</label>
+        <input id="time" type="time">
+      </div>
+      <div class="field">
+        <label for="place">장소</label>
+        <input id="place" type="text" autocomplete="off">
+      </div>
+      <div class="field wide">
+        <label for="facts">사실 경위 (현장 메모 그대로)</label>
+        <textarea id="facts" rows="3"></textarea>
+      </div>
+      <div class="field wide">
+        <label for="regulation">관련 규정(조항)</label>
+        <input id="regulation" type="text" autocomplete="off">
+      </div>
+      <div class="field wide">
+        <label for="action">조치 내용</label>
+        <textarea id="action" rows="2"></textarea>
+      </div>
+      <div class="field wide">
+        <label for="prevention">재발 방지·지도 계획</label>
+        <textarea id="prevention" rows="2"></textarea>
+      </div>
+    </form>
+
+    <div class="actions">
+      <button id="print" type="button" class="btn-primary">A4로 출력</button>
+      <button id="copy" type="button" class="btn-ghost">전체 복사</button>
+      <button id="clear" type="button" class="btn-ghost">비우기</button>
+    </div>
+
+    <div class="check-panel" id="check-panel" aria-live="polite"></div>
+
+    <h3 class="out-title" id="out-title">5문단 의견서 초안</h3>
+    <ol class="paras" id="paras" aria-labelledby="out-title"></ol>
+    <p class="note" id="disclaimer"></p>
+  </section>
+
+  <section class="links-sec" aria-labelledby="links-title">
+    <h2 id="links-title">공식 출처</h2>
+    <ul class="link-list" id="links"></ul>
+  </section>
+
+  <section id="bench" class="bench" aria-labelledby="bench-title">
+    <h2 id="bench-title">실측표</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>같은 시나리오 24건(유형 6 × 변형 4) · 모두 가상 · 기준 2026-12-29</caption>
+        <thead>
+          <tr><th scope="col">시스템</th><th scope="col">문단</th><th scope="col">문단 누락</th><th scope="col">금지 표현 잔존</th><th scope="col">정확 일치</th><th scope="col">시간</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">단순 Baseline<br><span class="small">현장 메모 그대로 3문단</span></th><td>72/120</td><td>48/120</td><td>60</td><td>0/24</td><td>40.0분</td></tr>
+          <tr class="best"><th scope="row">이 앱<br><span class="small">5문단 · 금지 표현 치환</span></th><td>120/120</td><td>0/120</td><td>0</td><td>24/24</td><td>4.2분</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">원본: <code>reports/benchmark.json</code> · 정의: <code>BENCHMARK_REPORT.md</code>. 시간은 “사례 입력·확인 120초 + 5문단 검토 5×20초 + 출력 30초”로 환산한 내부 모델값입니다.</p>
+  </section>
+
+  <section id="how" class="how" aria-labelledby="how-title">
+    <h2 id="how-title">만든 과정 — AI와 대화해 만든</h2>
+    <p>세종사이버대 「AI 불씨」 본선작 발표에서 우리 두 작품이 떨어졌고, “타산지석으로 삼아 프로젝트 10개를 만들어줘”로 시작한 10대 프로젝트 중 6호다. “고교 담임이 저녁마다 40분 씨름하는 의견서”라는 한 장면에서 출발해, 5문단(사안 개요·사실 경위·관련 규정·조치 내용·재발 방지 및 지도 계획) 틀과 금지 표현 사전 27개, 가상 사례 3종을 만들고, 엔진은 순수 JS로 외부 호출 없이 돌게 했다. 첫 엔진은 금지 표현을 찾기만 하고 바꾸지 않아 원문의 ‘말썽·상습’이 초안에 그대로 남았다. 그래서 긴 표현부터 중립 표현으로 바꾸고, 바꾼 뒤 다시 검사해 0건일 때까지(최대 3회) 반복하게 했다. 두 번째 실패는 문단 길이 합계가 4자를 크게 나온 것 — 문단 사이 줄바꿈 4개를 빼먹은 계산이어서 문단 글자 수 합으로 고쳤다. 단순 비교군(Baseline)은 현장 메모를 그대로 3문단(사안·경위·조치)에 붙이는 흔한 양식으로 두었더니, 24건 모두 규정·재발 방지 문단이 빠지고 금지 표현 60개가 남았다. 학생 개인정보 없이 ‘학생 A’만 쓰고, 면책 문구를 페이지·인쇄물·요약에 항상 붙였다. 화면은 390px에서 가로 넘침 0px, 터치 타깃 44px 이상, 콘솔 오류 0을 실제 Chromium으로 확인했다.</p>
+  </section>
+
+  <section id="limits" class="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">한계 · 면책</h2>
+    <ul>
+      <li><strong>법적·징계 판단을 대신하지 않습니다.</strong> 최종 검토·서명은 교사가 하며, 규정 적용과 징계 여부는 학교생활규정과 학생선도위원회 심의로 정해집니다.</li>
+      <li>문단 틀과 금지 표현 사전은 일반적인 예시이며, 학교·교육청의 양식과 규정에 맞게 고쳐 써야 합니다.</li>
+      <li>학생 개인정보(실명·학번·연락처·가정 정보)를 입력하지 마세요. 포함된 사례 3종과 시나리오 24건은 모두 가상입니다. 입력 내용은 브라우저 밖으로 나가지 않습니다.</li>
+      <li>실측 숫자는 내부 시나리오 24건에 대한 것이며 실제 교사 수·현장 검증이 아닙니다. 시간은 조작 횟수에 가정 시간을 곱한 모델값입니다.</li>
+      <li>외부 API·키·유료 크레딧을 쓰지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section id="share" class="share" aria-labelledby="share-title">
+    <h2 id="share-title">한 장 공유 카드</h2>
+    <div class="share-card">
+      <p class="share-kicker">의견서 도우미 · 타산지석 6호</p>
+      <p class="share-title">선생님의 40분 의견서, 5분에</p>
+      <p class="share-num">40.0분 → 4.2분 · 5문단 · 금지 표현 0</p>
+      <p class="share-line">사실·날짜·조항·조치 → 5문단 초안. “말썽·상습”은 중립 표현으로. 법적·징계 판단 아님, 교사 최종 검토.</p>
+      <p class="share-url">changgi.github.io/uigyeonseo-doumi</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>의견서 도우미 — 가상 사례 3종 · 금지 표현 사전 27개 · 국가법령정보센터·교육부 링크. 법적·징계 판단 아님 · 학생 개인정보 없음 · 외부 API 0 · MIT.</p>
+</footer>
+</body>
+</html>
