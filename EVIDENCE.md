@@ -46,3 +46,10 @@
 - `tests/test_engine.py` — 데이터 모양·개인정보 없음·24건 5문단·잔존 0·탐지·치환 예시·검사 횟수·Baseline 열세·빠진 입력·사례 3종·엔진이 외부 요청을 쓰지 않음·면책 문구.
 - `scripts/benchmark.py --gate` — 문단 누락 0, 잔존 0, 탐지 1.000, 오탐 0, 정확 24/24, Baseline 보다 나음.
 - CI(`.github/workflows/ci.yml`) — gitleaks, 파이썬 구문 검사, 단위 시험, 벤치마크 게이트, 문서 대조, 로컬 서버 200 확인.
+
+## 5. 배포·CI 확인 (2026-12-29)
+
+- 저장소: https://github.com/changgi/uigyeonseo-doumi (public, MIT) · 라이브: https://changgi.github.io/uigyeonseo-doumi/ (GitHub Pages main/root, HTTP 200)
+- 라이브 E2E: `python3 scripts/make_screenshots.py --live https://changgi.github.io/uigyeonseo-doumi/` → PASS (`docs/screenshots/e2e-results.json` 의 base가 라이브 URL)
+- 라이브 ui-craft: `verify_ui_craft.py --url https://changgi.github.io/uigyeonseo-doumi/ --strict` → craft_score 100.0 A+ · GATE 3/3 PASS
+- CI: GitHub Actions 「CI」 success (gitleaks · 구문 검사 · 단위 시험 · 벤치마크 게이트 · 문서 대조 · 로컬 서버 200). `.github/workflows/ci.yml` 은 gh 앱에 workflows 권한이 없어 push 가 거부되어 GitHub 웹 UI로 커밋했다.

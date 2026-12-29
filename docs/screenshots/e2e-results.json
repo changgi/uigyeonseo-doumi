@@ -1,5 +1,5 @@
 {
- "base": "file:///workspace/repos/uigyeonseo-doumi/index.html",
+ "base": "https://changgi.github.io/uigyeonseo-doumi/",
  "checks": [
   {
    "name": "desktop console errors 0",
