@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — uigyeonseo-doumi. 게이트는 engine/uigyeonseo.js 를 QuickJS 로 실행하는 단위 시험(tests/test_engine.py — 5문단 초안·금지 표현 검사·치환).",
+  "root": "..",
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "clean-tests",
+      "why": "망가뜨리지 않은 상태에서 엔진 단위 시험 11개가 초록인가",
+      "mutations": [],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "forbidden-count-zeroed",
+      "why": "금지 표현 검사가 출현 횟수를 0으로 세게 되면 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/uigyeonseo.js",
+          "find": "      if (n > 0) hits.push({ w: w, alt: lex[i].alt, count: n });",
+          "replace": "      if (n > 0) hits.push({ w: w, alt: lex[i].alt, count: 0 });"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "sanitize-noop",
+      "why": "금지 표현 치환이 아무것도 바꾸지 않게 되면(낙인 표현 잔존) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/uigyeonseo.js",
+          "find": "          t = t.split(w).join(lex[i].alt);",
+          "replace": "          t = t.split(w).join(w);"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "paragraph5-dropped",
+      "why": "재발 방지 문단(5문단)을 비우면 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/uigyeonseo.js",
+          "find": "    var p5 = prevention.text.trim() ? prevention.text.trim() + ' 담임교사는 학생 A의 출결과 학교생활을 관찰하고, 필요할 때 상담교사·보건교사·학생부와 연계해 지원을 이어 갈 계획이다.' : '';",
+          "replace": "    var p5 = '';"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
